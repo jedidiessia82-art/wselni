@@ -1,0 +1,724 @@
+
+/* ==========================================
+   1. RESET
+========================================== */
+
+:root {
+    --primary: #087e70;
+    --dark: #153c34;
+    --yellow: #eab34a;
+    --muted: #60756d;
+    --background: #f5f8f5;
+    --border: #dce7df;
+    --light: #e0f0e7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--dark);
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   2. HEADER
+========================================== */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 19px 5%;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--yellow);
+}
+
+.header-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.app-link {
+    padding: 11px 16px;
+    background: var(--dark);
+    color: white;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.app-link:hover {
+    background: var(--primary);
+}
+
+.back {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   3. INTRODUCTION
+========================================== */
+
+.experience {
+    max-width: 1700px;
+    margin: auto;
+    padding: 30px 4% 45px;
+}
+
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--light);
+    color: var(--primary);
+    padding: 9px 13px;
+    border-radius: 30px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.intro h1 {
+    font-size: clamp(32px, 4vw, 53px);
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin: 15px 0 12px;
+}
+
+.intro h1 span {
+    color: var(--primary);
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.intro-stats {
+    display: flex;
+    gap: 12px;
+}
+
+.stat {
+    min-width: 85px;
+    padding: 15px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: var(--primary);
+    font-size: 24px;
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ==========================================
+   4. SIMULATION
+========================================== */
+
+.simulation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 20px;
+    align-items: start;
+}
+
+.scene-card {
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px #153c3408;
+}
+
+.scene-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 20px;
+}
+
+.scene-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 9px;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+.scene-header h3 {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.scene-version {
+    background: var(--light);
+    color: var(--primary);
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   5. ENVIRONNEMENT THREE.JS
+========================================== */
+
+#scene-container {
+    position: relative;
+    height: clamp(450px, 65vh, 720px);
+    min-width: 0;
+    background: #dcebe5;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#scene-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    touch-action: none;
+}
+
+.scene-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+    padding: 9px 12px;
+    border-radius: 7px;
+    background: #153c34e8;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+.scene-location {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+    padding: 9px 12px;
+    background: #ffffffde;
+    border-radius: 7px;
+    color: var(--dark);
+    font-size: 10px;
+    pointer-events: none;
+}
+
+.scene-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.legend > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.legend-dot.green {
+    background: #14864a;
+}
+
+.legend-dot.yellow {
+    background: var(--yellow);
+}
+
+.legend-dot.dark {
+    background: var(--dark);
+}
+
+.demo-label {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ==========================================
+   6. STORY PANEL
+========================================== */
+
+.story-panel {
+    background: white;
+    padding: 23px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-shadow: 0 10px 30px #153c3408;
+}
+
+.step {
+    align-self: flex-start;
+    background: var(--light);
+    color: var(--primary);
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.story-panel h2 {
+    margin: 20px 0 12px;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+}
+
+.clock {
+    font-size: 47px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 15px;
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.story-panel p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.objective {
+    margin: 20px 0;
+    padding: 15px;
+    background: var(--light);
+    border-left: 3px solid var(--primary);
+    border-radius: 9px;
+}
+
+.objective strong {
+    color: var(--primary);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+}
+
+.objective p {
+    margin-top: 7px;
+    color: var(--dark);
+    font-size: 12px;
+}
+
+/* ==========================================
+   7. CONTROLES
+========================================== */
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.controls button {
+    padding: 13px 10px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#play {
+    grid-column: 1 / -1;
+    padding: 15px;
+}
+
+.controls button:hover {
+    background: #056357;
+    color: white;
+}
+
+.story-panel button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed !important;
+}
+
+#pause,
+#restart {
+    background: #e6eeea;
+    color: var(--dark);
+}
+
+#pause:hover,
+#restart:hover {
+    background: #d3e5db;
+}
+
+/* ==========================================
+   8. INSTRUCTIONS
+========================================== */
+
+.instructions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.instruction {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.instruction-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--light);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.instruction strong {
+    font-size: 13px;
+}
+
+.instruction p {
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* ==========================================
+   9. PARCOURS DE SLIM
+========================================== */
+
+.journey {
+    margin-top: 25px;
+    padding: 23px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.journey-label {
+    font-size: 10px;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.journey-steps {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin-top: 25px;
+    gap: 10px;
+}
+
+.journey-steps article {
+    position: relative;
+    text-align: center;
+}
+
+.journey-steps article::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: calc(50% + 22px);
+    width: calc(100% - 34px);
+    height: 2px;
+    background: var(--border);
+}
+
+.journey-steps article:last-child::after {
+    display: none;
+}
+
+.journey-steps article > span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    background: var(--light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.journey-steps strong {
+    display: block;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.journey-steps small {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* ==========================================
+   10. FOOTER
+========================================== */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 25px 5%;
+    background: var(--dark);
+    color: white;
+}
+
+footer strong {
+    font-size: 25px;
+}
+
+footer span {
+    font-size: 11px;
+    color: #c0d6cb;
+}
+
+footer a {
+    font-size: 12px;
+    color: white;
+}
+
+/* ==========================================
+   11. RESPONSIVE TABLETTE
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .simulation {
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 12px;
+    }
+
+    .story-panel {
+        padding: 18px;
+    }
+
+    .header-title {
+        display: none;
+    }
+
+    .intro-stats {
+        gap: 7px;
+    }
+
+    .stat {
+        min-width: 65px;
+        padding: 12px;
+    }
+}
+
+/* ==========================================
+   12. RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 800px) {
+
+    .experience {
+        padding: 25px 15px;
+    }
+
+    .intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .intro-stats {
+        width: 100%;
+    }
+
+    .stat {
+        flex: 1;
+    }
+
+    .simulation {
+        grid-template-columns: 1fr;
+    }
+
+    #scene-container {
+        height: 450px;
+    }
+
+    .instructions {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-steps {
+        grid-template-columns: repeat(4, 1fr);
+        row-gap: 25px;
+    }
+
+    .journey-steps article::after {
+        display: none;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .app-link {
+        font-size: 10px;
+        padding: 9px;
+    }
+
+    .back {
+        font-size: 11px;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 450px) {
+
+    #scene-container {
+        height: 370px;
+    }
+
+    .scene-header {
+        padding: 13px;
+    }
+
+    .scene-label {
+        font-size: 8px;
+        top: 10px;
+        left: 10px;
+    }
+
+    .scene-location {
+        font-size: 8px;
+        top: 10px;
+        right: 10px;
+    }
+
+    .story-panel {
+        padding: 20px;
+    }
+
+    .journey-steps {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .legend {
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

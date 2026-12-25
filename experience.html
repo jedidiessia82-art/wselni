@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Wselni — 3D Experience</title>
+
+    <link rel="stylesheet" href="css/experience.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <a href="index.html" class="logo">
+            wselni<span>.</span>
+        </a>
+
+        <div class="header-title">
+            WSELNI 3D EXPERIENCE
+        </div>
+
+        <nav class="header-actions">
+
+            <a href="application.html" class="app-link">
+                Tester l'application ↗
+            </a>
+
+            <a href="index.html" class="back">
+                ← Accueil
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main class="experience">
+
+        <!-- INTRODUCTION -->
+
+        <section class="intro">
+
+            <div class="intro-content">
+
+                <span class="tag">
+                    MAQUETTE VIRTUELLE INTERACTIVE
+                </span>
+
+                <h1>
+                    Une journée avec <span>Slim.</span>
+                </h1>
+
+                <p>
+                    Vivez une journée dans une ville
+                    tunisienne et découvrez comment
+                    Wselni transforme la mobilité quotidienne.
+                </p>
+
+            </div>
+
+            <div class="intro-stats">
+
+                <div class="stat">
+                    <strong>07</strong>
+                    <small>Scènes</small>
+                </div>
+
+                <div class="stat">
+                    <strong>3D</strong>
+                    <small>Immersion</small>
+                </div>
+
+                <div class="stat">
+                    <strong>90 s</strong>
+                    <small>Simulation</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SIMULATION -->
+
+        <div class="simulation">
+
+            <section class="scene-card">
+
+                <div class="scene-header">
+
+                    <div>
+
+                        <span class="scene-status">
+                            <span class="status-dot"></span>
+                            ENVIRONNEMENT VIRTUEL
+                        </span>
+
+                        <h3>Ville tunisienne</h3>
+
+                    </div>
+
+                    <span class="scene-version">
+                        WSELNI 3D
+                    </span>
+
+                </div>
+
+                <div id="scene-container">
+
+                    <div class="scene-label">
+                        ● SIMULATION 3D
+                    </div>
+
+                    <div class="scene-location">
+                        Tunis — Bardo
+                    </div>
+
+                </div>
+
+                <div class="scene-footer">
+
+                    <div class="legend">
+
+                        <span>
+                            <i class="legend-dot green"></i>
+                            Métro
+                        </span>
+
+                        <span>
+                            <i class="legend-dot yellow"></i>
+                            Taxi / Bus
+                        </span>
+
+                        <span>
+                            <i class="legend-dot dark"></i>
+                            Slim
+                        </span>
+
+                    </div>
+
+                    <span class="demo-label">
+                        Données simulées
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- STORYTELLING -->
+
+            <aside class="story-panel">
+
+                <span class="step">
+                    SCÈNE 01 / 07
+                </span>
+
+                <h2>Le départ de Slim</h2>
+
+                <div class="clock">
+                    07:30
+                </div>
+
+                <p>
+                    Slim est étudiant. Il quitte sa maison
+                    pour rejoindre sa faculté en métro.
+                </p>
+
+                <div class="objective">
+
+                    <strong>OBJECTIF DE LA SCÈNE</strong>
+
+                    <p>
+                        Arriver à la faculté avant 08:30.
+                    </p>
+
+                </div>
+
+                <div class="controls">
+
+                    <button id="play">
+                        ▶ Lancer l'histoire
+                    </button>
+
+                    <button id="pause">
+                        Ⅱ Pause
+                    </button>
+
+                    <button id="restart">
+                        ↻ Recommencer
+                    </button>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- INSTRUCTIONS -->
+
+        <section class="instructions">
+
+            <div class="instruction">
+
+                <span class="instruction-icon">↻</span>
+
+                <div>
+                    <strong>Explorer</strong>
+                    <p>Faites glisser pour tourner.</p>
+                </div>
+
+            </div>
+
+            <div class="instruction">
+
+                <span class="instruction-icon">+</span>
+
+                <div>
+                    <strong>Zoomer</strong>
+                    <p>Utilisez la molette ou deux doigts.</p>
+                </div>
+
+            </div>
+
+            <div class="instruction">
+
+                <span class="instruction-icon">▶</span>
+
+                <div>
+                    <strong>Interagir</strong>
+                    <p>Suivez les scènes et faites vos choix.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PARCOURS -->
+
+        <section class="journey">
+
+            <span class="journey-label">
+                LE PARCOURS DE SLIM
+            </span>
+
+            <div class="journey-steps">
+
+                <article>
+                    <span>01</span>
+                    <strong>Départ</strong>
+                    <small>07:30</small>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <strong>Attente</strong>
+                    <small>07:40</small>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <strong>Wselni</strong>
+                    <small>07:45</small>
+                </article>
+
+                <article>
+                    <span>04</span>
+                    <strong>Communauté</strong>
+                    <small>07:46</small>
+                </article>
+
+                <article>
+                    <span>05</span>
+                    <strong>Métro</strong>
+                    <small>07:52</small>
+                </article>
+
+                <article>
+                    <span>06</span>
+                    <strong>Récompense</strong>
+                    <small>08:10</small>
+                </article>
+
+                <article>
+                    <span>07</span>
+                    <strong>Arrivée</strong>
+                    <small>08:20</small>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <strong>wselni.</strong>
+
+        <span>
+            Projet Design Thinking — Tunisie 2026/2027
+        </span>
+
+        <a href="application.html">
+            Découvrir Wselni App →
+        </a>
+
+    </footer>
+
+    <script type="module"
+        src="js/experience.js"></script>
+    <script type="module" src="js/experience.js"></script>
+<script type="module" src="js/audio.js"></script>
+
+
+</body>
+</html>

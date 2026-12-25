@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wselni — Application interactive</title>
+
+    <link rel="stylesheet" href="css/application.css">
+    <script src="js/application.js" defer></script>
+    <script src="js/v2.js" defer></script>
+    <script src="js/v3.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            wselni<span>.</span>
+        </a>
+
+        <span class="header-title">
+            PROTOTYPE INTERACTIF · V2
+        </span>
+
+        <a href="index.html" class="back">
+            ← Retour au site
+        </a>
+    </header>
+
+    <main class="workspace">
+
+        <!-- PRESENTATION -->
+
+        <section class="presentation">
+
+            <span class="tag">
+                MOBILITÉ COLLABORATIVE
+            </span>
+
+            <h1>
+                Votre ville.<br>
+                Votre trajet.<br>
+                <span>Votre liberté.</span>
+            </h1>
+
+            <p class="description">
+                Découvrez comment Wselni facilite
+                les déplacements quotidiens grâce
+                à une communauté de voyageurs connectés.
+            </p>
+
+            <div class="features">
+
+                <article class="feature">
+                    <span class="feature-icon">01</span>
+                    <div>
+                        <h3>Anticipez votre trajet</h3>
+                        <p>
+                            Consultez les estimations
+                            de passage des transports.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <span class="feature-icon">02</span>
+                    <div>
+                        <h3>Contribuez à la communauté</h3>
+                        <p>
+                            Signalez un passage, un retard
+                            ou un incident.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="feature">
+                    <span class="feature-icon">03</span>
+                    <div>
+                        <h3>Profitez de vos récompenses</h3>
+                        <p>
+                            Cumulez des points et découvrez
+                            les offres partenaires.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+            <a href="experience.html" class="experience-link">
+                Découvrir l'expérience 3D (facultative) →
+            </a>
+
+            <div class="demo-note">
+                Prototype pédagogique.
+                Les positions, réservations
+                et récompenses sont simulées. Les signalements sont partagés via le serveur V3.
+            </div>
+
+        </section>
+
+        <!-- APPLICATION MOBILE -->
+
+        <section class="device-area">
+
+            <div class="device-label">
+                <span class="status-dot"></span>
+                APPLICATION INTERACTIVE
+            </div>
+
+            <div class="app">
+
+                <div class="phone-status">
+                    <span>07:46</span>
+                    <span>● ● ▰</span>
+                </div>
+
+                <header class="app-header">
+
+                    <h1>wselni<span>.</span></h1>
+
+                    <button class="avatar"
+                            aria-label="Mon profil">
+                        S
+                    </button>
+
+                </header>
+
+                <section class="welcome">
+
+                    <span class="welcome-label">
+                        VOTRE MOBILITÉ AU QUOTIDIEN
+                    </span>
+
+                    <h2>Aslema, Slim !</h2>
+
+                    <p>Win bech temchi lyoum ?</p>
+
+                </section>
+
+                <div class="search-area">
+
+                    <input type="search"
+                           class="search"
+                           aria-label="Rechercher une destination"
+                           placeholder="Rechercher une destination">
+
+                    <span class="search-hint">
+                        Appuyez sur Entrée pour rechercher
+                    </span>
+
+                </div>
+
+                <div class="transport">
+
+                    <button class="active">
+                        🚊 Métro
+                    </button>
+
+                    <button>
+                        🚌 Bus
+                    </button>
+
+                    <button>
+                        🚆 Train
+                    </button>
+
+                </div>
+
+                <section class="map">
+
+                    <div class="map-park park-one"></div>
+                    <div class="map-park park-two"></div>
+                    <div class="map-park park-three"></div>
+
+                    <div class="map-building building-one"></div>
+                    <div class="map-building building-two"></div>
+                    <div class="map-building building-three"></div>
+
+                    <div class="route"></div>
+
+                    <div class="station">📍 Bardo</div>
+
+                    <div class="vehicle">🚊</div>
+
+                    <div class="map-location"></div>
+
+                    <small>Carte de démonstration</small>
+
+                </section>
+
+                <section class="arrival">
+
+                    <p>PROCHAIN PASSAGE ESTIMÉ</p>
+
+                    <div class="arrival-info">
+
+                        <h3 id="station">
+                            Station Bardo
+                        </h3>
+
+                        <strong id="time">
+                            6 min
+                        </strong>
+
+                    </div>
+
+                    <p class="live">
+                        ● Estimation communautaire simulée
+                    </p>
+
+                    <div id="v2-status" aria-live="polite"></div>
+                    <div class="v2-actions"><button id="favorite" type="button">☆ Favori</button><button id="alerts" type="button">🔔 Alertes</button><button id="privacy" type="button">GPS / Confidentialité</button></div>
+                    <button id="report">
+                        Signaler un passage
+                    </button>
+
+                </section>
+
+                <button class="rewards">
+
+                    <span class="reward-icon">★</span>
+
+                    <span class="reward-text">
+                        Mes récompenses
+                        <small>Découvrir mes avantages</small>
+                    </span>
+
+                    <strong id="points">
+                        90 points
+                    </strong>
+
+                </button>
+
+                <nav class="bottom-nav">
+
+                    <button>
+                        <span>⌂</span>
+                        Accueil
+                    </button>
+
+                    <button>
+                        <span>↗</span>
+                        Trajets
+                    </button>
+
+                    <button>
+                        <span>★</span>
+                        Points
+                    </button>
+
+                    <button>
+                        <span>◎</span>
+                        Profil
+                    </button>
+
+                </nav>
+
+                <div class="phone-bottom">
+                    <div></div>
+                </div>
+
+            </div>
+
+            <p class="device-note">
+                Testez librement les fonctionnalités Wselni.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <strong>wselni.</strong>
+        <span>Projet Design Thinking — Tunisie 2026/2027</span>
+    </footer>
+
+</body>
+</html>
