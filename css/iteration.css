@@ -1,0 +1,101 @@
+.iteration-panel {
+    margin: 14px 0;
+    padding: 14px;
+    background: #f0f8f4;
+    border: 1px solid #cde5db;
+    border-radius: 16px;
+    color: #153c34;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.iteration-panel strong {
+    display: block;
+    font-size: 17px;
+}
+
+.iteration-panel small {
+    display: block;
+    font-size: 13px;
+    color: #47675e;
+}
+
+.iteration-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 9px;
+    border: 0;
+    border-radius: 12px;
+    background: #087e70;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.iteration-button.secondary {
+    background: #e0eee7;
+    color: #153c34;
+}
+
+.iteration-option {
+    background: #f1f7f4;
+    border: 1px solid #d8e9df;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 14px;
+    line-height: 1.7;
+}
+
+.iteration-note {
+    font-size: 13px;
+    color: #47675e;
+    margin: 10px 0;
+}
+
+.app button:focus-visible,
+.app input:focus-visible {
+    outline: 3px solid #d89b25;
+    outline-offset: 3px;
+}
+
+.app.large-text .live,
+.app.large-text .search-hint,
+.app.large-text .iteration-panel,
+.app.large-text .iteration-panel small,
+.app.large-text button {
+    font-size: 16px !important;
+}
+
+.app.large-text .arrival h3 {
+    font-size: 20px;
+}
+
+.iteration-dialog {
+    border: 0;
+    border-radius: 22px;
+    padding: 24px;
+    width: min(390px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+    background: white;
+    color: #153c34;
+    box-shadow: 0 20px 60px #0003;
+}
+
+.iteration-dialog::backdrop {
+    background: #123d35aa;
+}
+
+.iteration-dialog h2 {
+    margin-bottom: 12px;
+}
+
+.iteration-dialog p {
+    line-height: 1.6;
+}
+
+.iteration-dialog button {
+    min-height: 44px;
+}
